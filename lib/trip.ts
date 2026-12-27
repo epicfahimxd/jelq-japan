@@ -3,9 +3,10 @@ import type { Origin, Settings } from "./types";
 export const DEFAULT_SETTINGS: Settings = {
   phone: "",
   ntfyTopic: "",
-  minNights: 10,
-  windowStart: "2027-08-25",
-  windowEnd: "2027-09-09",
+  minNights: 14,
+  maxNights: 16,
+  windowStart: "2027-08-20",
+  windowEnd: "2027-09-16",
   bosCheapMax: 1250,
   laxCheapMax: 900,
   nycCheapMax: 950,
@@ -61,19 +62,22 @@ export function evaluateFit(
   const nights = nightsBetween(departDate, returnDate);
   const missReasons: string[] = [];
   if (departDate < settings.windowStart) {
-    missReasons.push("Leaves before Aug 25");
+    missReasons.push(`Leaves before ${settings.windowStart}`);
   }
   if (departDate > settings.windowEnd) {
-    missReasons.push("Leaves after Sep 9");
+    missReasons.push(`Leaves after ${settings.windowEnd}`);
   }
   if (returnDate > settings.windowEnd) {
-    missReasons.push("Returns after Sep 9");
+    missReasons.push(`Returns after ${settings.windowEnd}`);
   }
   if (returnDate <= departDate) {
     missReasons.push("Return is not after departure");
   }
   if (nights < settings.minNights) {
     missReasons.push(`Only ${nights} nights (need ${settings.minNights}+)`);
+  }
+  if (settings.maxNights && nights > settings.maxNights) {
+    missReasons.push(`${nights} nights is longer than ${settings.maxNights}`);
   }
   return { nights, fitsWindow: missReasons.length === 0, missReasons };
 }
@@ -140,7 +144,9 @@ export function validDatePairs(settings: Settings): { departDate: string; return
   const start = Date.parse(`${settings.windowStart}T00:00:00Z`);
   const end = Date.parse(`${settings.windowEnd}T00:00:00Z`);
   for (let depart = start; depart <= end; depart += 86_400_000) {
-    for (let ret = depart + settings.minNights * 86_400_000; ret <= end; ret += 86_400_000) {
+    const minReturn = depart + settings.minNights * 86_400_000;
+    const maxReturn = Math.min(end, depart + settings.maxNights * 86_400_000);
+    for (let ret = minReturn; ret <= maxReturn; ret += 86_400_000) {
       pairs.push({
         departDate: new Date(depart).toISOString().slice(0, 10),
         returnDate: new Date(ret).toISOString().slice(0, 10),

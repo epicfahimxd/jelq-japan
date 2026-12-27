@@ -61,14 +61,23 @@ async function redisSet(state: StoreState): Promise<boolean> {
 export async function loadState(): Promise<StoreState> {
   try {
     const fromRedis = await redisGet();
-    if (fromRedis) return mergeDefaults(fromRedis);
+    if (fromRedis) {
+      const migrated = needsTripRuleMigration(fromRedis);
+      const next = mergeDefaults(fromRedis);
+      if (migrated) await saveState(next);
+      return next;
+    }
   } catch {
     // Fall through to the local file store.
   }
 
   try {
     const raw = await readFile(localPath(), "utf8");
-    return mergeDefaults(JSON.parse(raw) as StoreState);
+    const parsed = JSON.parse(raw) as StoreState;
+    const migrated = needsTripRuleMigration(parsed);
+    const next = mergeDefaults(parsed);
+    if (migrated) await saveState(next);
+    return next;
   } catch {
     return emptyState();
   }
@@ -87,12 +96,24 @@ export async function saveState(state: StoreState): Promise<void> {
   await writeFile(file, JSON.stringify(next, null, 2), "utf8");
 }
 
+function needsTripRuleMigration(state: StoreState): boolean {
+  return state.settings?.maxNights == null;
+}
+
 function mergeDefaults(state: StoreState): StoreState {
+  const incoming = state.settings;
+  const migrate = needsTripRuleMigration(state);
+  const minNights = Number(incoming?.minNights ?? DEFAULT_SETTINGS.minNights);
+  const maxNights = Number(incoming?.maxNights ?? DEFAULT_SETTINGS.maxNights);
   const settings: Settings = {
     ...DEFAULT_SETTINGS,
-    ...state.settings,
-    phone: state.settings?.phone || process.env.ALERT_PHONE || "",
-    ntfyTopic: state.settings?.ntfyTopic || process.env.NTFY_TOPIC || "",
+    ...incoming,
+    minNights: migrate ? DEFAULT_SETTINGS.minNights : minNights,
+    maxNights: migrate ? DEFAULT_SETTINGS.maxNights : Math.max(minNights, maxNights),
+    windowStart: migrate ? DEFAULT_SETTINGS.windowStart : incoming?.windowStart || DEFAULT_SETTINGS.windowStart,
+    windowEnd: migrate ? DEFAULT_SETTINGS.windowEnd : incoming?.windowEnd || DEFAULT_SETTINGS.windowEnd,
+    phone: incoming?.phone || process.env.ALERT_PHONE || "",
+    ntfyTopic: incoming?.ntfyTopic || process.env.NTFY_TOPIC || "",
   };
   return {
     ...emptyState(),

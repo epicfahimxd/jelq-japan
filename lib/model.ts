@@ -82,7 +82,10 @@ export function scoreFares(fares: Fare[], settings: Settings, historyPrices: Rec
         score += 3;
       }
 
-      if (fare.nights >= 12) {
+      if (fare.nights >= 14) {
+        score += 5;
+        reasons.push(`${fare.nights} nights in Japan · about two weeks`);
+      } else if (fare.nights >= 12) {
         score += 3;
         reasons.push(`${fare.nights} nights in Japan`);
       }

@@ -4,9 +4,9 @@ Watches round-trip fares from **Boston Logan (BOS)**, **Los Angeles (LAX)**, and
 
 Trip rules:
 
-- Leave on or after **August 25, 2027**
-- Return by **September 9, 2027**
-- Stay at least **10 nights** (a week and a half)
+- Pick any leave/return date range on the dashboard
+- Current priority is about **two weeks** (14–16 nights)
+- Default hunt window is **August 20 – September 16, 2027**, with a preset for the original Aug 25–Sep 9 dates
 
 This is a fare watcher plus a deal-scoring model. It does **not** scrape Google Flights or airline websites. Live prices come from official APIs once you add keys.
 

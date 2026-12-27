@@ -35,6 +35,7 @@ export type Settings = {
   phone: string;
   ntfyTopic: string;
   minNights: number;
+  maxNights: number;
   windowStart: string;
   windowEnd: string;
   bosCheapMax: number;

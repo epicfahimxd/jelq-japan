@@ -1,4 +1,4 @@
-import { ORIGIN_CODES } from "./trip";
+import { ORIGIN_CODES, evaluateFit } from "./trip";
 import { sendDealAlerts } from "./alerts";
 import { bestMatching, genuinelyCheap, scoreFares } from "./model";
 import { confirmWithSerpApi, serpapiReady } from "./providers/serpapi";
@@ -43,13 +43,29 @@ function providerStatuses(): ProviderStatus[] {
   ];
 }
 
-function keepUseful(fare: Fare): boolean {
+function keepUseful(fare: Fare, settings: StoreState["settings"]): boolean {
   if (fare.fitsWindow) return true;
-  const nearWindow =
-    fare.departDate >= "2027-08-20" &&
-    fare.departDate <= "2027-09-09" &&
-    fare.returnDate <= "2027-09-16";
-  return nearWindow && fare.nights >= 7;
+  const start = Date.parse(`${settings.windowStart}T00:00:00Z`) - 5 * 86_400_000;
+  const end = Date.parse(`${settings.windowEnd}T00:00:00Z`) + 7 * 86_400_000;
+  const depart = Date.parse(`${fare.departDate}T00:00:00Z`);
+  const ret = Date.parse(`${fare.returnDate}T00:00:00Z`);
+  return depart >= start && depart <= end && ret <= end && fare.nights >= Math.max(7, settings.minNights - 4);
+}
+
+export function rescoreState(state: StoreState): StoreState {
+  const refreshed = state.fares.map((fare) => {
+    const fit = evaluateFit(fare.departDate, fare.returnDate, state.settings);
+    return {
+      ...fare,
+      nights: fit.nights,
+      fitsWindow: fit.fitsWindow,
+      missReasons: fit.missReasons,
+    };
+  });
+  return {
+    ...state,
+    fares: scoreFares(refreshed, state.settings, historyMap(state)),
+  };
 }
 
 function dedupe(fares: Fare[]): Fare[] {
@@ -111,14 +127,18 @@ export async function runScan(options?: { alert?: boolean }): Promise<StoreState
     }
   }
 
-  let scored = scoreFares(dedupe(collected.filter(keepUseful)), state.settings, historyMap(state));
+  let scored = scoreFares(
+    dedupe(collected.filter((fare) => keepUseful(fare, state.settings))),
+    state.settings,
+    historyMap(state),
+  );
 
   if (serpapiReady()) {
     try {
       const candidates = scored.filter((fare) => fare.fitsWindow).slice(0, 12);
       const confirmed = await confirmWithSerpApi(candidates, state.settings);
       scored = scoreFares(
-        dedupe([...collected, ...confirmed].filter(keepUseful)),
+        dedupe([...collected, ...confirmed].filter((fare) => keepUseful(fare, state.settings))),
         state.settings,
         historyMap(state),
       );
@@ -203,5 +223,5 @@ export async function getDashboardState(): Promise<StoreState> {
   if (state.fares.length === 0 || missingOrigin) {
     return runScan({ alert: false });
   }
-  return { ...state, providers: providerStatuses() };
+  return { ...rescoreState(state), providers: providerStatuses() };
 }

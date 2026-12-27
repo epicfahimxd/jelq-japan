@@ -18,7 +18,7 @@ export default function HagooChat() {
     {
       role: "assistant",
       content:
-        "Yo, I'm Hagoo AI. Ask me what's better: Boston, LA, or New York, whether a fare actually fits the trip, or if you should wait.",
+        "Yo, I'm Hagoo AI. Ask me what's better: Boston, LA, or New York, whether a fare fits your date range, or if a two-week trip is actually cheap.",
     },
   ]);
   const [input, setInput] = useState("");

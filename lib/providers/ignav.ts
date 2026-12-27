@@ -9,7 +9,10 @@ type IgnavDate = {
 };
 
 const DESTINATIONS = ["NRT", "HND", "KIX"];
-const STAYS = [10, 12, 14];
+function stayOptions(settings: Settings): number[] {
+  const stays = new Set<number>([settings.minNights, settings.minNights + 1, settings.maxNights]);
+  return [...stays].filter((value) => value >= settings.minNights && value <= settings.maxNights);
+}
 
 export function ignavReady(): boolean {
   return Boolean(process.env.IGNAV_API_KEY);
@@ -22,7 +25,7 @@ export async function fetchIgnavFares(settings: Settings): Promise<Fare[]> {
   const origins: Origin[] = ORIGIN_CODES;
   const jobs = origins.flatMap((origin) =>
     DESTINATIONS.flatMap((destination) =>
-      STAYS.map((stayDays) => fetchCalendar(key, origin, destination, stayDays, settings)),
+      stayOptions(settings).map((stayDays) => fetchCalendar(key, origin, destination, stayDays, settings)),
     ),
   );
 

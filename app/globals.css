@@ -51,7 +51,7 @@ a {
 .hero h1 {
   font-size: clamp(2.4rem, 6vw, 4.6rem);
   line-height: 0.95;
-  max-width: 14ch;
+  max-width: 16ch;
   margin: 10px 0 16px;
   background: linear-gradient(90deg, #fff, var(--cyan), var(--pink));
   -webkit-background-clip: text;
@@ -313,6 +313,7 @@ label {
 
 input[type="text"],
 input[type="number"],
+input[type="date"],
 input:not([type="checkbox"]) {
   background: #070910;
   border: 1px solid var(--line);
@@ -320,6 +321,36 @@ input:not([type="checkbox"]) {
   border-radius: 12px;
   padding: 10px 12px;
   font: inherit;
+}
+
+input[type="date"] {
+  color-scheme: dark;
+}
+
+.date-finder {
+  margin-top: 28px;
+}
+
+.preset-row {
+  margin: 16px 0 4px;
+}
+
+.date-grid {
+  margin-top: 8px;
+}
+
+.cheapest-banner {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(60, 240, 255, 0.22);
+  background: linear-gradient(180deg, rgba(60, 240, 255, 0.1), rgba(14, 16, 28, 0.4));
+}
+
+.cheapest-banner h2 {
+  font-family: var(--font-fraunces), serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 8px 0;
 }
 
 .check {

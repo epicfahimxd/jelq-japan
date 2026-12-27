@@ -14,7 +14,7 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: "Jelq Japan Trip Flights",
-  description: "Watch Boston, Los Angeles, and New York to Japan fares for late August 2027. Ask Hagoo AI what's better.",
+  description: "Japan 2027 flights for the crew. Pick dates and find cheap tickets from Boston, Los Angeles, and New York.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

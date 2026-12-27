@@ -57,7 +57,7 @@ function compareOrigins(state: StoreState, origins: Origin[]): string {
     const runner = fitting[1];
     const gap = runner.price - winner.price;
     rows.push(
-      `I'd fly ${winner.origin}. It is ${money(gap)} cheaper than ${runner.origin}, still inside Aug 25–Sep 9, and the trip is ${winner.nights} nights.`,
+      `I'd fly ${winner.origin}. It is ${money(gap)} cheaper than ${runner.origin}, still inside ${state.settings.windowStart}–${state.settings.windowEnd}, and the trip is ${winner.nights} nights.`,
     );
   } else if (fitting.length === 1) {
     rows.push(`Only ${fitting[0].origin} currently has a fare that fits the trip rules.`);
@@ -94,7 +94,7 @@ export function answerHagooLocally(question: string, state: StoreState): string 
   }
 
   if (/\b(rule|window|night|august|september|how long)\b/i.test(text)) {
-    return `Trip rules: leave on or after ${state.settings.windowStart}, return by ${state.settings.windowEnd}, stay at least ${state.settings.minNights} nights. Cheap caps: BOS $${state.settings.bosCheapMax}, LAX $${state.settings.laxCheapMax}, NYC $${state.settings.nycCheapMax}.`;
+    return `Trip rules: leave on or after ${state.settings.windowStart}, return by ${state.settings.windowEnd}, stay ${state.settings.minNights}–${state.settings.maxNights} nights. Two weeks is the current priority. Cheap caps: BOS $${state.settings.bosCheapMax}, LAX $${state.settings.laxCheapMax}, NYC $${state.settings.nycCheapMax}.`;
   }
 
   if (origins.length >= 2 || (wantsCompare && origins.length >= 1)) {
@@ -172,7 +172,7 @@ export async function answerHagoo(
           {
             role: "system",
             content:
-              "You are Hagoo AI, the flight advisor for the Jelq Japan Trip. Be blunt and useful. Compare Boston, LA, and New York fares using only the provided board. Prefer trips that fit Aug 25–Sep 9 2027 and at least 10 nights. Say when a cheap fare misses the window. Never invent live prices. Remind them to recheck before booking.",
+              "You are Hagoo AI, the flight advisor for the Jelq Japan Trip. Be blunt and useful. Compare Boston, LA, and New York fares using only the provided board. Prefer trips inside the selected date range that last about two weeks. Say when a cheap fare misses the window. Never invent live prices. Remind them to recheck before booking.",
           },
           {
             role: "system",
