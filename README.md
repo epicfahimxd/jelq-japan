@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jelq Japan Trip Flights
 
-## Getting Started
+Watches round-trip fares from **Boston Logan (BOS)**, **Los Angeles (LAX)**, and **New York (NYC / JFK / Newark)** to Tokyo and other Japan airports.
 
-First, run the development server:
+Trip rules:
+
+- Leave on or after **August 25, 2027**
+- Return by **September 9, 2027**
+- Stay at least **10 nights** (a week and a half)
+
+This is a fare watcher plus a deal-scoring model. It does **not** scrape Google Flights or airline websites. Live prices come from official APIs once you add keys.
+
+## What it does
+
+- Scores each fare against typical prices, your cheap-cap, trip length, and stops
+- Shows Boston, LA, and New York separately on a live dashboard
+- Alerts your phone when a fare is genuinely cheap
+- Can run on Vercel with a daily cron scan
+
+## Run locally
 
 ```bash
+cd /Users/fahim/Desktop/Coding/japan-fare-watch
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Without API keys, the dashboard shows a **Dec 27, 2026 research snapshot**. That is enough to see the current market, but it will not catch new drops.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Turn on live prices
 
-## Learn More
+Add at least one of these to `.env.local`:
 
-To learn more about Next.js, take a look at the following resources:
+1. **Travelpayouts** — free cached fares. Sign up at [travelpayouts.com](https://www.travelpayouts.com/), join Aviasales, copy the API token.
+2. **Ignav** — 1,000 free live searches. [ignav.com](https://ignav.com)
+3. **SerpApi** — 250 free Google Flights searches / month. [serpapi.com](https://serpapi.com)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Then click **Scan now**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Text your phone
 
-## Deploy on Vercel
+Easiest option: install the free **ntfy** app, subscribe to a private topic name, paste that topic into the dashboard, and click **Send test alert**.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+SMS option: add Twilio keys and your phone number.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+On Vercel Hobby, cron runs once a day. For more frequent checks, use a paid Vercel plan or an external cron that hits `/api/cron`.
+
+## Deploy to Vercel
+
+```bash
+npx vercel
+```
+
+Set the same environment variables in the Vercel project. Add Upstash Redis if you want scan history and alert memory to survive across serverless runs.

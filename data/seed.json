@@ -1,0 +1,215 @@
+{
+  "observedAt": "2026-12-27T22:00:00.000Z",
+  "note": "Public fare snapshot collected Dec 27, 2026 from AirHint listings. These are research quotes, not live tickets. Confirm on the booking site before paying.",
+  "fares": [
+    {
+      "origin": "LAX",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-25",
+      "returnDate": "2027-09-08",
+      "price": 777,
+      "airline": "Philippine Airlines",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "LAX",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-25",
+      "returnDate": "2027-09-07",
+      "price": 784,
+      "airline": "Philippine Airlines",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "LAX",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-25",
+      "returnDate": "2027-09-09",
+      "price": 812,
+      "airline": "Philippine Airlines",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "LAX",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-25",
+      "returnDate": "2027-08-30",
+      "price": 769,
+      "airline": "Philippine Airlines",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "LAX",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-26",
+      "returnDate": "2027-09-03",
+      "price": 809,
+      "airline": "Philippine Airlines",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "BOS",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-26",
+      "returnDate": "2027-09-03",
+      "price": 1311,
+      "airline": "Korean Air",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "BOS",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-25",
+      "returnDate": "2027-09-12",
+      "price": 1382,
+      "airline": "Korean Air",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "BOS",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-26",
+      "returnDate": "2027-09-03",
+      "price": 1946,
+      "airline": "American Airlines",
+      "stops": 0,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "BOS",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-25",
+      "returnDate": "2027-09-12",
+      "price": 1957,
+      "airline": "Japan Airlines",
+      "stops": 0,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "NYC",
+      "destination": "HND",
+      "destinationCity": "Tokyo Haneda",
+      "departDate": "2027-08-27",
+      "returnDate": "2027-09-07",
+      "price": 802,
+      "airline": "Philippine Airlines",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "NYC",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-25",
+      "returnDate": "2027-09-06",
+      "price": 840,
+      "airline": "Lowest watched fare",
+      "stops": 1,
+      "source": "SlickTrip snapshot"
+    },
+    {
+      "origin": "NYC",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-27",
+      "returnDate": "2027-09-07",
+      "price": 841,
+      "airline": "Philippine Airlines",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "NYC",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-27",
+      "returnDate": "2027-09-08",
+      "price": 1125,
+      "airline": "Lowest watched fare",
+      "stops": 1,
+      "source": "SlickTrip snapshot"
+    },
+    {
+      "origin": "NYC",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-28",
+      "returnDate": "2027-09-09",
+      "price": 1213,
+      "airline": "Lowest watched fare",
+      "stops": 1,
+      "source": "SlickTrip snapshot"
+    },
+    {
+      "origin": "NYC",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-27",
+      "returnDate": "2027-09-07",
+      "price": 1295,
+      "airline": "Air Canada from Newark",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "NYC",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-27",
+      "returnDate": "2027-09-07",
+      "price": 1411,
+      "airline": "ANA from Newark",
+      "stops": 0,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "NYC",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-31",
+      "returnDate": "2027-09-07",
+      "price": 811,
+      "airline": "Philippine Airlines",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "NYC",
+      "destination": "NRT",
+      "destinationCity": "Tokyo Narita",
+      "departDate": "2027-08-26",
+      "returnDate": "2027-09-11",
+      "price": 1082,
+      "airline": "Cathay Pacific",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    },
+    {
+      "origin": "NYC",
+      "destination": "HND",
+      "destinationCity": "Tokyo Haneda",
+      "departDate": "2027-08-24",
+      "returnDate": "2027-09-07",
+      "price": 782,
+      "airline": "Philippine Airlines",
+      "stops": 1,
+      "source": "AirHint snapshot"
+    }
+  ]
+}
